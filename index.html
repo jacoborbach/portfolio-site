@@ -138,22 +138,6 @@
 <body class="theme-home">
   <a href="#top" class="skip-link">Skip to content</a>
   <div class="page">
-    <div class="lang-banner" id="lang-banner" hidden>
-      <p dir="rtl" lang="he"><a href="/he/care/">תחזוקת וורדפרס בעברית ←</a></p>
-      <button type="button" class="lang-banner-close" aria-label="Close">&#x2715;</button>
-    </div>
-    <script>
-      (function () {
-        var b = document.getElementById("lang-banner");
-        try { if (localStorage.getItem("langBannerDismissed")) return; } catch (e) {}
-        var l = navigator.languages || [navigator.language || ""];
-        for (var i = 0; i < l.length; i++) { if (/^he(-|$)/i.test(l[i])) { b.hidden = false; break; } }
-        b.querySelector(".lang-banner-close").addEventListener("click", function () {
-          b.hidden = true;
-          try { localStorage.setItem("langBannerDismissed", "1"); } catch (e) {}
-        });
-      })();
-    </script>
     <header class="site-header">
       <div class="shell">
         <div class="site-header-inner">
@@ -162,10 +146,9 @@
             <span class="brand-text">Jacob&nbsp;Orbach</span>
           </a>
           <nav class="site-nav">
-            <a href="/services/" class="nav-link">Services</a>
-            <a href="/ai-integration/" class="nav-link">AI integration</a>
-            <a href="/payment-integrations/" class="nav-link">Payments</a>
-            <a href="/care/" class="nav-link">WordPress care</a>
+            <a href="#work" class="nav-link">Work</a>
+            <a href="#professional" class="nav-link">Experience</a>
+            <a href="#open-source" class="nav-link">Open source</a>
             <a href="#contact" class="nav-link nav-link-cta">Contact</a>
           </nav>
           <button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false">
@@ -194,10 +177,9 @@
       <!-- Mobile Menu Overlay -->
       <div class="mobile-menu">
         <nav class="mobile-nav">
-          <a href="/services/" class="mobile-nav-link">Services</a>
-          <a href="/ai-integration/" class="mobile-nav-link">AI integration</a>
-          <a href="/payment-integrations/" class="mobile-nav-link">Payments</a>
-          <a href="/care/" class="mobile-nav-link">WordPress care</a>
+          <a href="#work" class="mobile-nav-link">Work</a>
+          <a href="#professional" class="mobile-nav-link">Experience</a>
+          <a href="#open-source" class="mobile-nav-link">Open source</a>
           <a href="#contact" class="mobile-nav-link mobile-nav-link-cta">Contact</a>
         </nav>
       </div>
@@ -611,9 +593,7 @@
             <h2>Professional work</h2>
             <p>
               Full‑stack roles spanning SaaS platforms, enterprise integrations,
-              and large‑scale WordPress ecosystems. I also keep client
-              WordPress sites updated and backed up month to month: see
-              <a href="/care/">WordPress care</a>.
+              and large‑scale WordPress ecosystems.
             </p>
           </header>
 
@@ -628,7 +608,7 @@
               </div>
               <ul class="list">
                 <li>Built end‑to‑end <a href="/payment-integrations/">Strapi payment system with Meshulam SDK</a>, processing $1M+/year (annualized) in transaction volume</li>
-                <li>30+ custom React‑<a href="/services/">based Gutenberg blocks</a>; automated ACF block generator cutting dev time by 80%</li>
+                <li>30+ custom React‑based Gutenberg blocks; automated ACF block generator cutting dev time by 80%</li>
                 <li>Dockerized Puppeteer on Azure Functions for automated PDF invoice generation</li>
                 <li>Led Strapi‑to‑Azure workflow design across frontend, backend, and DevOps pipelines</li>
                 <li>WPML multilingual architecture with RTL/LTR support for enterprise clients</li>
@@ -683,6 +663,27 @@
                 <span>PostgreSQL</span>
                 <span>GraphQL</span>
                 <span>Node.js</span>
+              </div>
+            </div>
+
+            <div class="experience-card fade-in">
+              <div class="experience-header">
+                <div>
+                  <h3>Freelance</h3>
+                  <p class="experience-role">Web Developer · Client work</p>
+                </div>
+                <span class="experience-date">2021–2022</span>
+              </div>
+              <ul class="list">
+                <li>Built and looked after WordPress/Elementor sites for three organizations: kept WordPress and plugins current, managed SSL, DNS, cPanel, Cloudflare and AMP, and ran Search Console, Google Analytics, sitemaps and Yoast</li>
+                <li>Rebuilt one of them, a broken Elementor site, end to end. Integrated HubSpot and Pipedrive for two clients</li>
+              </ul>
+              <div class="project-tags">
+                <span>WordPress</span>
+                <span>Elementor</span>
+                <span>HubSpot</span>
+                <span>Pipedrive</span>
+                <span>Cloudflare</span>
               </div>
             </div>
           </div>
@@ -835,7 +836,7 @@
               <h2>Let's build something great</h2>
               <p>
                 Whether you've got a product to build, an <a href="/ai-integration/">AI feature to ship</a>, a
-                site that isn't ranking, or a founding engineer role to fill —
+                site that isn't ranking, or a role on your team to fill —
                 I'd like to hear about it. Here's
                 <a href="/services/">how I work with clients</a>.
               </p>

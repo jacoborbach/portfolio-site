@@ -77,22 +77,6 @@
 <body class="theme-ai">
   <a href="#top" class="skip-link">Skip to content</a>
   <div class="page">
-    <div class="lang-banner" id="lang-banner" hidden>
-      <p dir="rtl" lang="he"><a href="/he/care/">תחזוקת וורדפרס בעברית ←</a></p>
-      <button type="button" class="lang-banner-close" aria-label="Close">&#x2715;</button>
-    </div>
-    <script>
-      (function () {
-        var b = document.getElementById("lang-banner");
-        try { if (localStorage.getItem("langBannerDismissed")) return; } catch (e) {}
-        var l = navigator.languages || [navigator.language || ""];
-        for (var i = 0; i < l.length; i++) { if (/^he(-|$)/i.test(l[i])) { b.hidden = false; break; } }
-        b.querySelector(".lang-banner-close").addEventListener("click", function () {
-          b.hidden = true;
-          try { localStorage.setItem("langBannerDismissed", "1"); } catch (e) {}
-        });
-      })();
-    </script>
     <header class="site-header">
       <div class="shell">
         <div class="site-header-inner">
@@ -101,10 +85,9 @@
             <span class="brand-text">Jacob&nbsp;Orbach</span>
           </a>
           <nav class="site-nav">
-            <a href="/services/" class="nav-link">Services</a>
-            <a href="/ai-integration/" class="nav-link nav-link-active">AI integration</a>
-            <a href="/payment-integrations/" class="nav-link">Payments</a>
-            <a href="/care/" class="nav-link">WordPress care</a>
+            <a href="/#work" class="nav-link">Work</a>
+            <a href="/#professional" class="nav-link">Experience</a>
+            <a href="/#open-source" class="nav-link">Open source</a>
             <a href="#contact" class="nav-link nav-link-cta">Contact</a>
           </nav>
           <button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false">
@@ -117,10 +100,9 @@
 
       <div class="mobile-menu">
         <nav class="mobile-nav">
-          <a href="/services/" class="mobile-nav-link">Services</a>
-          <a href="/ai-integration/" class="mobile-nav-link">AI integration</a>
-          <a href="/payment-integrations/" class="mobile-nav-link">Payments</a>
-          <a href="/care/" class="mobile-nav-link">WordPress care</a>
+          <a href="/#work" class="mobile-nav-link">Work</a>
+          <a href="/#professional" class="mobile-nav-link">Experience</a>
+          <a href="/#open-source" class="mobile-nav-link">Open source</a>
           <a href="#contact" class="mobile-nav-link mobile-nav-link-cta">Contact</a>
         </nav>
       </div>

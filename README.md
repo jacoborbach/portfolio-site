@@ -21,12 +21,7 @@ This portfolio highlights my experience in building fast, lightweight digital pr
 port/
 ├── index.html          # Main HTML file
 ├── styles.css          # Stylesheet
-├── images/             # Project images and assets
-│   ├── jacob-orbach-headshot.jpg
-│   ├── ghostchat.png
-│   ├── gmailytics-dashboard.png
-│   ├── kaspa-wordpress-plugin.png
-│   └── trekit-dark-project.png
+├── images/             # Headshot and project images
 └── README.md           # This file
 ```
 
@@ -73,14 +68,14 @@ python3 -m http.server 8000
 ## Projects Featured
 
 ### GhostChat
-A privacy-first, ultra-light chat widget engineered to be 20–35× smaller and 3–8× faster than legacy tools.
+A privacy-first live chat widget with an embeddable SDK under 20KB gzipped.
 
 **Tech Stack**: Cloudflare Workers, Durable Objects, Supabase, Stripe
 
 ### Trekit
-Personal + social travel tracker with push-pin mapping and embeddable widgets.
+A digital push-pin map of everywhere you've been, with notes, photos and a shareable link.
 
-**Tech Stack**: React, Leaflet, PWA
+**Tech Stack**: Next.js, D3, Neon Postgres
 
 ### KaspaWoo
 Production-ready Kaspa crypto payment gateway for WooCommerce.

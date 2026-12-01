@@ -30,9 +30,8 @@ if (yearEl) yearEl.textContent = new Date().getFullYear();
 
 const headerEl = document.querySelector(".site-header");
 
-// Scroll-spy runs over the section nav (in-page links). The header nav now
-// carries page-level links only, so anything with a "#" in it there — just
-// Contact — joins in too and highlights like any other section.
+// Scroll-spy runs over the section nav and the header nav's in-page links
+// (Work, Experience, Open source and Contact on the homepage).
 const navLinks = document.querySelectorAll(
   '.section-nav a[href^="#"], .site-nav a[href^="#"]'
 );
