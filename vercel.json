@@ -29,6 +29,16 @@
       "permanent": false
     },
     {
+      "source": "/services",
+      "destination": "https://orbachstudio.com/",
+      "permanent": false
+    },
+    {
+      "source": "/services/",
+      "destination": "https://orbachstudio.com/",
+      "permanent": false
+    },
+    {
       "source": "/services/ai-integration",
       "destination": "/ai-integration/",
       "permanent": true
