@@ -9,6 +9,26 @@
   },
   "redirects": [
     {
+      "source": "/care",
+      "destination": "https://orbachstudio.com/care/",
+      "permanent": false
+    },
+    {
+      "source": "/care/",
+      "destination": "https://orbachstudio.com/care/",
+      "permanent": false
+    },
+    {
+      "source": "/he/care",
+      "destination": "https://orbachstudio.com/care/",
+      "permanent": false
+    },
+    {
+      "source": "/he/care/",
+      "destination": "https://orbachstudio.com/care/",
+      "permanent": false
+    },
+    {
       "source": "/services/ai-integration",
       "destination": "/ai-integration/",
       "permanent": true
