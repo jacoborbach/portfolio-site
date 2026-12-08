@@ -525,7 +525,7 @@ The parts that took the longest are the ones demos skip:
 
 - **Per-site isolation.** Each site gets its own knowledge base, its own behaviour prompt, and its own limits, because one customer's tone and another's compliance rules are not the same product.
 
-### ghostchat-agent — open-source, bring your own model
+### ghostchat-agent — open-source, bring your own key
 
 I publish [ghostchat-agent](https://www.npmjs.com/package/ghostchat-agent) on npm (MIT licensed) so teams can run their own AI on their own infrastructure: their server, their data, their own Anthropic key. It answers with Claude behind one webhook interface, with a setup wizard that provisions the whole thing in a couple of minutes.
 
