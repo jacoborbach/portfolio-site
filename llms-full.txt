@@ -127,7 +127,7 @@ Code I've released for anyone to use, under MIT. Publishing means writing docume
 
 ghostchat-agent npm
 
-Run your own AI agent on GhostChat — your model, your infrastructure, your data. Supports Anthropic, OpenAI, and local Ollama models behind one webhook, with a setup wizard and a security model built for untrusted public input.
+Run your own AI agent on GhostChat — your server, your data, your own Anthropic key. Answers with Claude behind one webhook, with a setup wizard and a security model built for untrusted public input.
 
 npm · MIT ](https://www.npmjs.com/package/ghostchat-agent)
 
@@ -527,7 +527,7 @@ The parts that took the longest are the ones demos skip:
 
 ### ghostchat-agent — open-source, bring your own model
 
-I publish [ghostchat-agent](https://www.npmjs.com/package/ghostchat-agent) on npm (MIT licensed) so teams can run their own AI on their own infrastructure: their model, their server, their data. It supports Anthropic, OpenAI, and local Ollama models behind one webhook interface, with a setup wizard that provisions the whole thing in a couple of minutes.
+I publish [ghostchat-agent](https://www.npmjs.com/package/ghostchat-agent) on npm (MIT licensed) so teams can run their own AI on their own infrastructure: their server, their data, their own Anthropic key. It answers with Claude behind one webhook interface, with a setup wizard that provisions the whole thing in a couple of minutes.
 
 **The part I'd point a client to first:** that package's README opens with a security warning, not a feature list. It tells you to run the agent in an isolated folder with no access to your codebase or databases, and explains why — visitor messages are untrusted input from the public internet, and an agent with filesystem access is a prompt-injection target.
 
