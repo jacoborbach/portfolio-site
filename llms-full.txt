@@ -589,7 +589,7 @@ Node.js, TypeScript, React, Next.js, Cloudflare Workers and Durable Objects, Sup
 
 ### Around the model
 
-Prompt caching, structured output, streaming responses, webhook architectures, evaluation harnesses, cost and latency instrumentation.
+Prompt caching, structured output, webhook architectures, evaluation harnesses, cost and latency instrumentation.
 
 ## Have an AI feature in mind?
 
