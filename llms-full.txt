@@ -59,19 +59,19 @@ Cloudflare Workers Durable Objects Next.js · Vercel Supabase Stripe
 
 **Up to 20× smaller** than Intercom's widget
 
-[View Project](https://ghostchat.dev/) [How it works](https://ghostchat.dev/how-our-widget-works?utm_source=jacoborbach&utm_campaign=portfolio-card) Chat now [Widget GitHub](https://github.com/ghostchat-dev/widget)
+[View Project](https://ghostchat.dev/) [How it works](https://ghostchat.dev/how-our-widget-works?utm_source=jacoborbach&utm_campaign=portfolio-card) Chat now [Widget GitHub](https://github.com/ghostchat-dev/widget) [Shopify app](https://apps.shopify.com/ghostchat)
 
 SaaS
 
 ### Gmailytics
 
-SaaS web app and browser extension that ranks who fills your Gmail inbox by volume and storage, then clears each sender's backlog in bulk (trash, archive or unsubscribe). Passed Google's CASA Tier 2 security assessment.
+SaaS web app and browser extension that ranks who fills your Gmail inbox by volume and storage, then clears each sender's backlog in bulk (trash, archive or unsubscribe). Passed Google's CASA Tier 2 security assessment. Extensions for Chrome, Edge and Firefox, plus a Google Workspace Marketplace listing.
 
 Web App Browser Extension Gmail API OAuth
 
-**7M+** Emails cleaned
+**7.7M+** Emails cleaned
 
-**460GB+** Of email cleaned
+**500GB+** Of email cleaned
 
 **CASA Tier 2** Security assessment passed
 
@@ -197,6 +197,18 @@ Experience
 
 Full‑stack roles spanning SaaS platforms, enterprise integrations, and large‑scale WordPress ecosystems.
 
+### Independent
+
+Own products
+
+2026–present
+
+- Built and run GhostChat (live chat widget with a Claude assistant answering from a knowledge base generated from the site's own pages; Shopify app, WordPress.org plugin) and Gmailytics (7.7M+ emails cleaned, CASA Tier 2)
+
+- Daily Claude Code workflow: one session implements, a second reviews, and every diff is read by hand before it ships
+
+TypeScript Cloudflare Workers Supabase Stripe Claude
+
 ### One Digital
 
 Full Stack Developer
@@ -254,6 +266,16 @@ Web Developer · Client work
 - Rebuilt one of them, a broken Elementor site, end to end. Integrated HubSpot and Pipedrive for two clients
 
 WordPress Elementor HubSpot Pipedrive Cloudflare
+
+### City Hive
+
+Data & Operations Associate · New York
+
+2018–2019
+
+- Increased revenue by $5,000/month and added $30,000 in lifetime value through transaction analysis; wrote MongoDB scripts to clean data and resolve database issues; analyzed customer loyalty and churn.
+
+MongoDB Data analysis
 
 Education
 
