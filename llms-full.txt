@@ -165,7 +165,7 @@ Available for client work alongside my own products. Small, well-defined jobs tu
 
 ### Custom AI integration
 
-LLM features that survive real traffic: support agents, grounded answers over your own content, and cost-controlled model routing. Running in production on my own SaaS today.
+LLM features that survive real traffic: support agents, grounded answers over your own content, and cost controls built in. Running in production on my own SaaS today.
 
 AI integration → ](https://jacoborbach.com/ai-integration/) [
 
@@ -487,7 +487,7 @@ Custom AI Integration
 
 The demo is the easy part. Making it cheap, safe, and accurate on live traffic is the job.
 
-I build LLM features into real products — support agents that actually answer, retrieval grounded in your own content, and model routing that keeps the bill from tripling when you grow. I run this in production on my own SaaS, on customers' sites, which is why I know where it breaks.
+I build LLM features into real products — support agents that actually answer, grounded in your own content, with cost controls that keep the bill from tripling when you grow. I run this in production on my own SaaS, on customers' sites, which is why I know where it breaks.
 
 Discuss an AI build
 
@@ -501,9 +501,9 @@ MIT
 
 Open-source agent runner on npm
 
-3
+Metered
 
-LLM providers supported
+AI billed per conversation via Stripe
 
 <20KB
 
@@ -519,7 +519,7 @@ Chat agents that answer from your knowledge base, your product pages, and your d
 
 ### Grounded answers over your content
 
-Retrieval pipelines so the model answers from your actual content instead of inventing plausible fiction. Includes the unglamorous part: chunking, freshness, and citation.
+The model answers from your actual content instead of inventing plausible fiction: a knowledge base drafted from your own pages, plus the page the visitor is reading, with clear rules for when to hand off instead of guessing.
 
 ### AI inside an existing product
 
@@ -535,15 +535,15 @@ Proof
 
 ### GhostChat AI — live on customer traffic
 
-[GhostChat](https://ghostchat.dev/) is my privacy-first chat SaaS. Its AI responder runs on Claude via the Anthropic API, answering real visitor messages on customers' sites — grounded in each site's own knowledge base and behaviour prompt, on Cloudflare Workers with Durable Objects for per-conversation state. The widget on this page is that product.
+[GhostChat](https://ghostchat.dev/) is my privacy-first chat SaaS. Its AI responder runs on Claude (Haiku) via the Anthropic API, answering real visitor messages on customers' sites — grounded in each site's own knowledge base and behaviour prompt, on Cloudflare Workers, with a Durable Object for real-time delivery. The widget on this page is that product.
 
 The parts that took the longest are the ones demos skip:
 
-- **Grounding that refuses to guess.** The model answers from the site's own FAQ knowledge base and stays inside it. Getting a confident model to say "I'll get someone to answer that" instead of inventing a plausible policy is a prompt-and-retrieval problem, and it is most of the work.
+- **Grounding that refuses to guess.** The model answers from the site's own FAQ knowledge base, drafted from a crawl of the owner's site with structured output, plus the page the visitor is on, fetched server-side, locked to the site's own domain and guarded against SSRF. Getting a confident model to say "I'll get someone to answer that" instead of inventing a plausible policy is a prompt problem, and it is most of the work.
 
 - **Handoff that doesn't strand anyone.** When the agent hits a question it shouldn't answer, it hands off to a human — and if nobody is online, it says when the team is actually back, in the owner's own wording and the owner's own timezone. Every unattended handoff is a lead you already paid for.
 
-- **A unit cost you can defend.** Replies land around a third of a cent each. Knowing that number is what lets you offer AI on every plan instead of hiding it behind an enterprise tier, and it comes from model choice and prompt size, not from wishful pricing.
+- **A unit cost you can defend.** AI usage is metered per conversation and billed through Stripe, which is what lets AI be a simple pay-per-conversation add-on instead of an enterprise tier. The cost comes from model choice and prompt size (a small fast model and a cached knowledge-base prompt), not from wishful pricing.
 
 - **Per-site isolation.** Each site gets its own knowledge base, its own behaviour prompt, and its own limits, because one customer's tone and another's compliance rules are not the same product.
 
@@ -555,11 +555,11 @@ I publish [ghostchat-agent](https://www.npmjs.com/package/ghostchat-agent) on np
 
 Most AI integrations ship without anyone having thought about that. It's the first thing I design for.
 
-### Cost-controlled model routing
+### Cost controls built in
 
 The failure mode nobody warns you about is the invoice. Sending every message to a frontier model is how a working prototype becomes an unaffordable product at scale.
 
-I architect these systems to classify each request and route it to the cheapest model that can actually handle it. Simple turns — greetings, FAQ-answerable questions, follow-ups already covered by context in the conversation — go to a small fast model. Only the turns that genuinely need retrieval or hard synthesis escalate to a larger one, and once the retrieved context is in the conversation history, follow-ups drop back down. That routing decision is per-message, not per-conversation, and it is usually the difference between an AI feature that pays for itself and one that gets switched off after the first big bill.
+GhostChat answers with one small fast model, Claude Haiku, and caches the knowledge-base part of the prompt so repeat turns don't pay for it again. Every AI conversation is metered and billed through Stripe, and each site owner can set a spend limit. Where a product genuinely needs a bigger model for some turns, I route per message rather than per conversation, so only those turns pay for it. That is usually the difference between an AI feature that pays for itself and one that gets switched off after the first big bill.
 
 Hard-Won
 
@@ -567,9 +567,9 @@ Hard-Won
 
 These are the issues that show up in month two, after the demo has already been approved.
 
-- **Unbounded cost** No routing, no caching, no token ceilings. Works fine at 100 messages a day and becomes indefensible at 10,000. Fixed by routing and hard limits designed in from the start.
+- **Unbounded cost** No caching, no metering, no spend limits. Works fine at 100 messages a day and becomes indefensible at 10,000. Fixed by caching, metering and hard limits designed in from the start.
 
-- **Confident wrong answers** A model with no grounding will invent a refund policy you don't have. Fixed by retrieval over your real content plus explicit handoff rules for questions where being wrong is expensive.
+- **Confident wrong answers** A model with no grounding will invent a refund policy you don't have. Fixed by grounding it in your real content plus explicit handoff rules for questions where being wrong is expensive.
 
 - **Prompt injection** Anything a visitor types is hostile input. An agent wired to your tools, files, or database without sandboxing is a live vulnerability, not a feature.
 
@@ -585,11 +585,11 @@ Anthropic Claude, OpenAI, and self-hosted Ollama models. Provider-agnostic by de
 
 ### Application layer
 
-Node.js, TypeScript, React, Next.js, Cloudflare Workers and Durable Objects, Supabase, PostgreSQL with vector search.
+Node.js, TypeScript, React, Next.js, Cloudflare Workers and Durable Objects, Supabase, PostgreSQL.
 
 ### Around the model
 
-Retrieval and chunking, streaming responses, webhook architectures, evaluation harnesses, cost and latency instrumentation.
+Prompt caching, structured output, streaming responses, webhook architectures, evaluation harnesses, cost and latency instrumentation.
 
 ## Have an AI feature in mind?
 

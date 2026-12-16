@@ -6,7 +6,7 @@
   <title>Custom AI Integration – Agents & Chatbots · Jacob Orbach</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description"
-    content="AI integration for real products: LLM support agents, grounded answers over your content, cost-controlled model routing. Claude, OpenAI or self-hosted." />
+    content="AI integration for real products: LLM support agents, grounded answers over your content, cost controls built in. Claude, OpenAI or self-hosted." />
   <link rel="canonical" href="https://jacoborbach.com/ai-integration/" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <meta name="theme-color" content="#1d4ed8" />
@@ -17,12 +17,12 @@
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://jacoborbach.com/ai-integration/" />
   <meta property="og:title" content="Custom AI Integration – LLM Features, Agents & Chatbots" />
-  <meta property="og:description" content="LLM features shipped to production: support agents, grounded answers, cost-controlled model routing. Claude, OpenAI, and self-hosted." />
+  <meta property="og:description" content="LLM features shipped to production: support agents, grounded answers, cost controls built in. Claude, OpenAI, and self-hosted." />
   <meta property="og:image" content="https://jacoborbach.com/images/ghostchat.png" />
   <meta property="og:locale" content="en_US" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Custom AI Integration – LLM Features, Agents & Chatbots" />
-  <meta name="twitter:description" content="LLM features shipped to production: support agents, grounded answers, cost-controlled model routing." />
+  <meta name="twitter:description" content="LLM features shipped to production: support agents, grounded answers, cost controls built in." />
   <meta name="twitter:image" content="https://jacoborbach.com/images/ghostchat.png" />
 
   <link rel="stylesheet" href="/styles.css" />
@@ -45,7 +45,7 @@
         "name": "Custom AI Integration",
         "url": "https://jacoborbach.com/ai-integration/",
         "serviceType": "AI and LLM integration development",
-        "description": "Custom AI integration for production products: LLM-powered support agents, retrieval-grounded answers, cost-controlled model routing, and AI features inside existing applications.",
+        "description": "Custom AI integration for production products: LLM-powered support agents, knowledge-base-grounded answers, built-in cost controls, and AI features inside existing applications.",
         "provider": { "@type": "Person", "name": "Jacob Orbach", "url": "https://jacoborbach.com/" },
         "areaServed": "Worldwide"
       },
@@ -55,7 +55,7 @@
           {
             "@type": "Question",
             "name": "How do you keep LLM costs under control?",
-            "acceptedAnswer": { "@type": "Answer", "text": "By routing each request to the cheapest model that can answer it. Most messages are simple and go to a small fast model; only the ones that genuinely need reasoning or retrieved context escalate to a larger model. Caching, prompt trimming, and hard token ceilings sit on top of that." }
+            "acceptedAnswer": { "@type": "Answer", "text": "With a small fast model by default, prompt caching of the knowledge base, per-conversation metering, and spend limits the owner sets. Where some turns genuinely need a larger model, routing happens per message so only those turns pay for it." }
           },
           {
             "@type": "Question",
@@ -124,8 +124,8 @@
           </p>
           <p class="hero-lede">
             I build LLM features into real products — support agents that
-            actually answer, retrieval grounded in your own content, and model
-            routing that keeps the bill from tripling when you grow. I run this
+            actually answer, grounded in your own content, with cost controls
+            that keep the bill from tripling when you grow. I run this
             in production on my own SaaS, on customers' sites, which is
             why I know where it breaks.
           </p>
@@ -165,8 +165,8 @@
               <div class="stat-label">Open-source agent runner on npm</div>
             </div>
             <div class="stat-item fade-in">
-              <div class="stat-number">3</div>
-              <div class="stat-label">LLM providers supported</div>
+              <div class="stat-number">Metered</div>
+              <div class="stat-label">AI billed per conversation via Stripe</div>
             </div>
             <div class="stat-item fade-in">
               <div class="stat-number">&lt;20KB</div>
@@ -196,9 +196,10 @@
             <div class="service-card fade-in">
               <h3>Grounded answers over your content</h3>
               <p>
-                Retrieval pipelines so the model answers from your actual
-                content instead of inventing plausible fiction. Includes the
-                unglamorous part: chunking, freshness, and citation.
+                The model answers from your actual content instead of inventing
+                plausible fiction: a knowledge base drafted from your own pages,
+                plus the page the visitor is reading, with clear rules for when
+                to hand off instead of guessing.
               </p>
             </div>
             <div class="service-card fade-in">
@@ -233,11 +234,11 @@
             <h3>GhostChat AI — live on customer traffic</h3>
             <p>
               <a href="https://ghostchat.dev/" target="_blank" rel="noopener">GhostChat</a> is my
-              privacy-first chat SaaS. Its AI responder runs on Claude via the
-              Anthropic API, answering real visitor messages on
+              privacy-first chat SaaS. Its AI responder runs on Claude (Haiku)
+              via the Anthropic API, answering real visitor messages on
               customers' sites — grounded in each site's own knowledge base
-              and behaviour prompt, on Cloudflare Workers with Durable Objects
-              for per-conversation state. The widget on this page is that
+              and behaviour prompt, on Cloudflare Workers, with a Durable
+              Object for real-time delivery. The widget on this page is that
               product.
             </p>
             <p>
@@ -246,10 +247,12 @@
             <ul class="list">
               <li>
                 <strong>Grounding that refuses to guess.</strong> The model
-                answers from the site's own FAQ knowledge base and stays inside
-                it. Getting a confident model to say "I'll get someone to
-                answer that" instead of inventing a plausible policy is a
-                prompt-and-retrieval problem, and it is most of the work.
+                answers from the site's own FAQ knowledge base, drafted from a
+                crawl of the owner's site with structured output, plus the page
+                the visitor is on, fetched server-side, locked to the site's own
+                domain and guarded against SSRF. Getting a confident model to
+                say "I'll get someone to answer that" instead of inventing a
+                plausible policy is a prompt problem, and it is most of the work.
               </li>
               <li>
                 <strong>Handoff that doesn't strand anyone.</strong> When the
@@ -260,10 +263,11 @@
                 for.
               </li>
               <li>
-                <strong>A unit cost you can defend.</strong> Replies land around
-                a third of a cent each. Knowing that number is what lets you
-                offer AI on every plan instead of hiding it behind an
-                enterprise tier, and it comes from model choice and prompt size,
+                <strong>A unit cost you can defend.</strong> AI usage is metered
+                per conversation and billed through Stripe, which is what lets
+                AI be a simple pay-per-conversation add-on instead of an
+                enterprise tier. The cost comes from model choice and prompt
+                size (a small fast model and a cached knowledge-base prompt),
                 not from wishful pricing.
               </li>
               <li>
@@ -300,21 +304,20 @@
               </p>
             </div>
 
-            <h3>Cost-controlled model routing</h3>
+            <h3>Cost controls built in</h3>
             <p>
               The failure mode nobody warns you about is the invoice. Sending
               every message to a frontier model is how a working prototype
               becomes an unaffordable product at scale.
             </p>
             <p>
-              I architect these systems to classify each request and route it to
-              the cheapest model that can actually handle it. Simple turns —
-              greetings, FAQ-answerable questions, follow-ups already covered by
-              context in the conversation — go to a small fast model. Only the
-              turns that genuinely need retrieval or hard synthesis escalate to a
-              larger one, and once the retrieved context is in the conversation
-              history, follow-ups drop back down. That routing decision is
-              per-message, not per-conversation, and it is usually the difference
+              GhostChat answers with one small fast model, Claude Haiku, and
+              caches the knowledge-base part of the prompt so repeat turns
+              don't pay for it again. Every AI conversation is metered and
+              billed through Stripe, and each site owner can set a spend
+              limit. Where a product genuinely needs a bigger model
+              for some turns, I route per message rather than per conversation,
+              so only those turns pay for it. That is usually the difference
               between an AI feature that pays for itself and one that gets
               switched off after the first big bill.
             </p>
@@ -337,14 +340,14 @@
             <ol class="steps">
               <li>
                 <strong>Unbounded cost</strong>
-                No routing, no caching, no token ceilings. Works fine at 100
+                No caching, no metering, no spend limits. Works fine at 100
                 messages a day and becomes indefensible at 10,000. Fixed by
-                routing and hard limits designed in from the start.
+                caching, metering and hard limits designed in from the start.
               </li>
               <li>
                 <strong>Confident wrong answers</strong>
                 A model with no grounding will invent a refund policy you don't
-                have. Fixed by retrieval over your real content plus explicit
+                have. Fixed by grounding it in your real content plus explicit
                 handoff rules for questions where being wrong is expensive.
               </li>
               <li>
@@ -384,13 +387,13 @@
               <h3>Application layer</h3>
               <p>
                 Node.js, TypeScript, React, Next.js, Cloudflare Workers and
-                Durable Objects, Supabase, PostgreSQL with vector search.
+                Durable Objects, Supabase, PostgreSQL.
               </p>
             </div>
             <div class="stack-group">
               <h3>Around the model</h3>
               <p>
-                Retrieval and chunking, streaming responses, webhook
+                Prompt caching, structured output, streaming responses, webhook
                 architectures, evaluation harnesses, cost and latency
                 instrumentation.
               </p>
