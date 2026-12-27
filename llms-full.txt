@@ -219,7 +219,7 @@ Full Stack Developer
 
 - 30+ custom React‑based Gutenberg blocks; automated ACF block generator cutting dev time by 80%
 
-- Dockerized Puppeteer on Azure Functions for automated PDF invoice generation
+- Dockerized Puppeteer on Azure Functions for automated PDF generation and online form filling
 
 - Led Strapi‑to‑Azure workflow design across frontend, backend, and DevOps pipelines
 
@@ -414,7 +414,7 @@ Checkout, subscriptions, plan changes, proration, failed-payment recovery, and t
 
 ### Meshulam & Israeli gateways
 
-Meshulam SDK integration with webhook reconciliation and automatic invoice generation — built into a Strapi backend and running in production.
+Meshulam SDK integration with webhook reconciliation and automatic invoicing through the gateway — built into a Strapi backend and running in production.
 
 ### Custom WooCommerce gateways
 
@@ -426,7 +426,7 @@ Non-custodial crypto acceptance where funds go straight to the merchant's own wa
 
 ### Invoicing & documents
 
-Automated PDF invoice generation, e-signature flows, and the document trail your finance team and auditors will ask for.
+Automated PDF generation, e-signature flows, and the document trail your finance team and auditors will ask for.
 
 ### Rescue & reconciliation
 
@@ -443,8 +443,6 @@ At One Digital I built an end-to-end payment system on the Meshulam SDK inside a
 - **Webhook reconciliation.** Gateways retry. They deliver out of order, they deliver twice, and occasionally they deliver three weeks late. Getting a replayed webhook to update the order it already created, instead of creating a second one, is most of the work in any payment integration.
 
 - **Lifecycle hooks as the single source of truth.** Order state transitions live in Strapi lifecycle hooks rather than scattered through controllers, so a payment can't be marked paid down one code path and left pending down another.
-
-- **Invoices generated automatically.** Dockerized Puppeteer on Azure Functions renders the PDF invoice as part of the payment flow, not as a monthly chore, which is the difference between finance trusting the system and finance keeping a parallel spreadsheet.
 
 ### Stripe — billing my own SaaS, in production
 
