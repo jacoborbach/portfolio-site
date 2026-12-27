@@ -414,7 +414,7 @@ Checkout, subscriptions, plan changes, proration, failed-payment recovery, and t
 
 ### Meshulam & Israeli gateways
 
-Full Meshulam SDK integration including tokenization, recurring charges, and invoice generation — built into a Strapi backend and running in production.
+Meshulam SDK integration with webhook reconciliation and automatic invoice generation — built into a Strapi backend and running in production.
 
 ### Custom WooCommerce gateways
 
