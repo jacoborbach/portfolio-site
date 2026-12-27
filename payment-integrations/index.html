@@ -188,7 +188,7 @@
               <p>
                 When your processor has no plugin, or the one that exists is
                 abandoned. Written to the WooCommerce gateway API properly, so
-                refunds and order states behave.
+                order states behave.
               </p>
             </div>
             <div class="service-card fade-in">
@@ -264,20 +264,15 @@
             </p>
             <ul class="list">
               <li>
-                <strong>Entitlements resolve from the subscription itself.</strong>
-                What a customer can do is derived from the Stripe price they're
-                actually on, not from a plan name copied into your own database
-                at signup. Those two drift apart the first time someone
-                upgrades mid-cycle, and once they drift you are reconciling
-                access by hand.
+                <strong>Plans follow the subscription.</strong>
+                Every subscription update from Stripe maps the current price
+                back to a plan, so an upgrade or downgrade can't leave the
+                stored plan behind.
               </li>
               <li>
                 <strong>Repricing is a new Price, not a migration.</strong>
-                Because entitlement is read from the subscription itself,
-                changing what you charge means publishing a new Price object
-                rather than running a script against live customers at 2am —
-                and you decide deliberately, per entitlement, which existing
-                subscribers move.
+                Existing subscribers stay on the price they bought, still
+                mapped to their plan, until you decide to move them.
               </li>
             </ul>
             <p>
@@ -297,9 +292,8 @@
               <a href="https://www.npmjs.com/package/kaspa-simple-wallet" target="_blank" rel="noopener">kaspa-simple-wallet</a>
               in pure JS and published it MIT: watch-only derivation from a
               KPUB/XPUB, Kaspium-compatible, so the store never holds a private
-              key. It is written to the WooCommerce gateway API properly, which
-              means refunds and order states behave the way the rest of the
-              admin expects them to.
+              key. It is written to the WooCommerce gateway API, so order
+              states update the way the rest of the admin expects.
             </p>
 
             <div class="callout">
@@ -356,7 +350,7 @@
             </p>
             <p class="footer-status">
               <span class="status-indicator"></span>
-              Available for freelance work
+              Open to full-time, contract and freelance work
             </p>
           </div>
 

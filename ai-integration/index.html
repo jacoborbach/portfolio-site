@@ -6,7 +6,7 @@
   <title>Custom AI Integration – Agents & Chatbots · Jacob Orbach</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description"
-    content="AI integration for real products: LLM support agents, grounded answers over your content, cost controls built in. Claude, OpenAI or self-hosted." />
+    content="AI integration for real products: LLM support agents, grounded answers over your content, cost controls built in. Running on Claude in production." />
   <link rel="canonical" href="https://jacoborbach.com/ai-integration/" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <meta name="theme-color" content="#1d4ed8" />
@@ -17,7 +17,7 @@
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://jacoborbach.com/ai-integration/" />
   <meta property="og:title" content="Custom AI Integration – LLM Features, Agents & Chatbots" />
-  <meta property="og:description" content="LLM features shipped to production: support agents, grounded answers, cost controls built in. Claude, OpenAI, and self-hosted." />
+  <meta property="og:description" content="LLM features shipped to production: support agents, grounded answers, cost controls built in. Running on Claude in production." />
   <meta property="og:image" content="https://jacoborbach.com/images/ghostchat.png" />
   <meta property="og:locale" content="en_US" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -55,7 +55,7 @@
           {
             "@type": "Question",
             "name": "How do you keep LLM costs under control?",
-            "acceptedAnswer": { "@type": "Answer", "text": "With a small fast model by default, prompt caching of the knowledge base, per-conversation metering, and spend limits the owner sets. Where some turns genuinely need a larger model, routing happens per message so only those turns pay for it." }
+            "acceptedAnswer": { "@type": "Answer", "text": "With a small fast model by default, prompt caching of the knowledge base, per-conversation metering, and spend limits the owner sets. Where some turns genuinely need a larger model, routing can be done per message so only those turns pay for it." }
           },
           {
             "@type": "Question",
@@ -316,8 +316,8 @@
               don't pay for it again. Every AI conversation is metered and
               billed through Stripe, and each site owner can set a spend
               limit. Where a product genuinely needs a bigger model
-              for some turns, I route per message rather than per conversation,
-              so only those turns pay for it. That is usually the difference
+              for some turns, I would route per message rather than per
+              conversation, so only those turns pay for it. That is usually the difference
               between an AI feature that pays for itself and one that gets
               switched off after the first big bill.
             </p>
@@ -378,9 +378,9 @@
             <div class="stack-group">
               <h3>Models &amp; providers</h3>
               <p>
-                Anthropic Claude, OpenAI, and self-hosted Ollama models.
-                Provider-agnostic by default so you aren't locked to one vendor's
-                pricing.
+                Anthropic Claude in production today. Earlier releases of
+                ghostchat-agent also ran on OpenAI and self-hosted Ollama
+                models.
               </p>
             </div>
             <div class="stack-group">
@@ -438,7 +438,7 @@
             </p>
             <p class="footer-status">
               <span class="status-indicator"></span>
-              Available for freelance work
+              Open to full-time, contract and freelance work
             </p>
           </div>
 

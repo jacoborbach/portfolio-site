@@ -121,7 +121,7 @@ Open Source
 
 ## Packages I publish and maintain
 
-Code I've released for anyone to use, under MIT. Publishing means writing documentation, handling issues, and living with your own API decisions — which is a useful discipline.
+Code I've released for anyone to use, under open-source licenses. Publishing means writing documentation, handling issues, and living with your own API decisions — which is a useful discipline.
 
 [
 
@@ -418,7 +418,7 @@ Full Meshulam SDK integration including tokenization, recurring charges, and inv
 
 ### Custom WooCommerce gateways
 
-When your processor has no plugin, or the one that exists is abandoned. Written to the WooCommerce gateway API properly, so refunds and order states behave.
+When your processor has no plugin, or the one that exists is abandoned. Written to the WooCommerce gateway API properly, so order states behave.
 
 ### Cryptocurrency payments
 
@@ -450,15 +450,15 @@ At One Digital I built an end-to-end payment system on the Meshulam SDK inside a
 
 [GhostChat](https://ghostchat.dev/) runs on Stripe subscription billing I built and still operate. Two decisions there are worth stealing for any subscription product:
 
-- **Entitlements resolve from the subscription itself.** What a customer can do is derived from the Stripe price they're actually on, not from a plan name copied into your own database at signup. Those two drift apart the first time someone upgrades mid-cycle, and once they drift you are reconciling access by hand.
+- **Plans follow the subscription.** Every subscription update from Stripe maps the current price back to a plan, so an upgrade or downgrade can't leave the stored plan behind.
 
-- **Repricing is a new Price, not a migration.** Because entitlement is read from the subscription itself, changing what you charge means publishing a new Price object rather than running a script against live customers at 2am — and you decide deliberately, per entitlement, which existing subscribers move.
+- **Repricing is a new Price, not a migration.** Existing subscribers stay on the price they bought, still mapped to their plan, until you decide to move them.
 
 When the failed-payment webhook is your own revenue, you build to a higher standard — the one I bring to client billing.
 
 ### KaspaWoo — open-source crypto gateway
 
-A production Kaspa payment gateway for WooCommerce, open-sourced on [GitHub](https://github.com/kaspawoo/woocommerce). It's non-custodial: payments derive to the merchant's own wallet, never mine. The address derivation had to be its own package because no lightweight JavaScript option existed — the official tooling is a WASM build far too heavy to sit inside a WordPress plugin — so I wrote [kaspa-simple-wallet](https://www.npmjs.com/package/kaspa-simple-wallet) in pure JS and published it MIT: watch-only derivation from a KPUB/XPUB, Kaspium-compatible, so the store never holds a private key. It is written to the WooCommerce gateway API properly, which means refunds and order states behave the way the rest of the admin expects them to.
+A production Kaspa payment gateway for WooCommerce, open-sourced on [GitHub](https://github.com/kaspawoo/woocommerce). It's non-custodial: payments derive to the merchant's own wallet, never mine. The address derivation had to be its own package because no lightweight JavaScript option existed — the official tooling is a WASM build far too heavy to sit inside a WordPress plugin — so I wrote [kaspa-simple-wallet](https://www.npmjs.com/package/kaspa-simple-wallet) in pure JS and published it MIT: watch-only derivation from a KPUB/XPUB, Kaspium-compatible, so the store never holds a private key. It is written to the WooCommerce gateway API, so order states update the way the rest of the admin expects.
 
 A store that never holds keys can't lose them. Most payment bugs are really state bugs — and the best fix is usually an architecture where the dangerous state doesn't exist in your system at all.
 
@@ -559,7 +559,7 @@ Most AI integrations ship without anyone having thought about that. It's the fir
 
 The failure mode nobody warns you about is the invoice. Sending every message to a frontier model is how a working prototype becomes an unaffordable product at scale.
 
-GhostChat answers with one small fast model, Claude Haiku, and caches the knowledge-base part of the prompt so repeat turns don't pay for it again. Every AI conversation is metered and billed through Stripe, and each site owner can set a spend limit. Where a product genuinely needs a bigger model for some turns, I route per message rather than per conversation, so only those turns pay for it. That is usually the difference between an AI feature that pays for itself and one that gets switched off after the first big bill.
+GhostChat answers with one small fast model, Claude Haiku, and caches the knowledge-base part of the prompt so repeat turns don't pay for it again. Every AI conversation is metered and billed through Stripe, and each site owner can set a spend limit. Where a product genuinely needs a bigger model for some turns, I would route per message rather than per conversation, so only those turns pay for it. That is usually the difference between an AI feature that pays for itself and one that gets switched off after the first big bill.
 
 Hard-Won
 
@@ -581,7 +581,7 @@ Stack
 
 ### Models & providers
 
-Anthropic Claude, OpenAI, and self-hosted Ollama models. Provider-agnostic by default so you aren't locked to one vendor's pricing.
+Anthropic Claude in production today. Earlier releases of ghostchat-agent also ran on OpenAI and self-hosted Ollama models.
 
 ### Application layer
 
