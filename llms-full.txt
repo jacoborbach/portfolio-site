@@ -69,9 +69,9 @@ SaaS web app and browser extension that ranks who fills your Gmail inbox by volu
 
 Web App Browser Extension Gmail API OAuth
 
-**7.7M+** Emails cleaned
+**8M+** Emails cleaned
 
-**500GB+** Of email cleaned
+**530GB+** Of email cleaned
 
 **CASA Tier 2** Security assessment passed
 
@@ -203,9 +203,9 @@ Own products
 
 2026–present
 
-- Built and run GhostChat (live chat widget with a Claude assistant answering from a knowledge base generated from the site's own pages; Shopify app, WordPress.org plugin) and Gmailytics (7.7M+ emails cleaned, CASA Tier 2)
+- Built and run GhostChat (live chat widget with a Claude assistant answering from a knowledge base generated from the site's own pages; Shopify app, WordPress.org plugin) and Gmailytics (8M+ emails cleaned, CASA Tier 2)
 
-- Daily Claude Code workflow: one session implements, a second reviews, and every diff is read by hand before it ships
+- Build with Claude Code every day
 
 TypeScript Cloudflare Workers Supabase Stripe Claude
 
