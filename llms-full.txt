@@ -523,7 +523,7 @@ The model answers from your actual content instead of inventing plausible fictio
 
 ### AI inside an existing product
 
-Summarization, classification, extraction, drafting, semantic search. Bolted onto the app you already have, without a rewrite and without a new vendor platform.
+Summarization, classification, extraction, drafting. Bolted onto the app you already have, without a rewrite and without a new vendor platform.
 
 ### Internal tooling & automation
 
